@@ -161,7 +161,7 @@ fun PaymentsScreen(
                             text = "₹%,d".format(totalVolume),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = BlueBrand
+                            color = OrangeBrand
                         )
                         Text(
                             text = "${filteredPayments.size} transaction${if (filteredPayments.size != 1) "s" else ""}",
@@ -173,7 +173,7 @@ fun PaymentsScreen(
                     // Record Payment Button
                     Button(
                         onClick = onRecordPayment,
-                        colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.height(44.dp)
                     ) {
@@ -219,7 +219,7 @@ fun PaymentsScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
-                            .background(if (isSelected) BlueBrand else Color.White)
+                            .background(if (isSelected) OrangeBrand else Color.White)
                             .clickable { selectedMethodFilter = method }
                             .padding(horizontal = 14.dp, vertical = 6.dp)
                     ) {
@@ -312,14 +312,14 @@ fun PaymentItemRow(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(BlueBrand.copy(alpha = 0.12f)),
+                    .background(OrangeBrand.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = initials,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = BlueBrand
+                    color = OrangeBrand
                 )
             }
 
@@ -375,7 +375,7 @@ fun PaymentItemRow(
                     Icon(
                         imageVector = Icons.Default.Receipt,
                         contentDescription = "View Receipt",
-                        tint = BlueBrand,
+                        tint = OrangeBrand,
                         modifier = Modifier.size(20.dp)
                     )
                 }

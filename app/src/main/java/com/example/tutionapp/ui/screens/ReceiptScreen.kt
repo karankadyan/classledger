@@ -148,7 +148,7 @@ fun PaymentReceiptSheet(
                         .fillMaxWidth()
                         .background(
                             brush = Brush.verticalGradient(
-                                listOf(BlueBrand, Color(0xFF1E40AF))
+                                listOf(OrangeBrand, Color(0xFF1E40AF))
                             ),
                             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
                         )
@@ -256,7 +256,7 @@ fun PaymentReceiptSheet(
         Button(
             onClick = { shareReceiptImage() },
             modifier = Modifier.fillMaxWidth().height(52.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
             shape = RoundedCornerShape(26.dp)
         ) {
             Icon(Icons.Default.Share, null, tint = Color.White)

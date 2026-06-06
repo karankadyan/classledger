@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.example.tutionapp.network.PaymentDto
 import com.example.tutionapp.network.StudentDto
 import com.example.tutionapp.ui.theme.BgApp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.GreenPaid
 import com.example.tutionapp.ui.theme.RedPending
 import com.example.tutionapp.ui.theme.TextDark
@@ -184,7 +184,7 @@ fun ReminderScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = Color.Black,
                             unfocusedTextColor = Color.Black,
-                            focusedBorderColor = BlueBrand,
+                            focusedBorderColor = OrangeBrand,
                             unfocusedBorderColor = Color(0xFFCBD5E1)
                         )
                     )

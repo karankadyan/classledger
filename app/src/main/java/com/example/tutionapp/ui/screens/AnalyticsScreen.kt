@@ -174,7 +174,7 @@ fun AnalyticsScreen(
                     Text("Income", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
                     // Legend
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        LegendDot(BlueBrand, "Collected")
+                        LegendDot(OrangeBrand, "Collected")
                         LegendDot(PinkAccent, "Previous")
                     }
                 }
@@ -192,7 +192,7 @@ fun AnalyticsScreen(
                     last6.forEachIndexed { index, (label, ym, income) ->
                         val isSelected = ym == selectedMonth
                         val fraction = if (maxIncome > 0) income.toFloat() / maxIncome.toFloat() else 0f
-                        val barColor = if (index % 2 == 0) PinkAccent else BlueBrand
+                        val barColor = if (index % 2 == 0) PinkAccent else OrangeBrand
                         val selectedBarColor = if (isSelected) barColor else barColor.copy(alpha = 0.35f)
 
                         Column(
@@ -259,7 +259,7 @@ fun AnalyticsScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AnalyticsMetricCard("Collected", "₹%,d".format(totalCollected), GreenPaid, Modifier.weight(1f))
-            AnalyticsMetricCard("Expected", "₹%,d".format(expectedRevenue), BlueBrand, Modifier.weight(1f))
+            AnalyticsMetricCard("Expected", "₹%,d".format(expectedRevenue), OrangeBrand, Modifier.weight(1f))
             AnalyticsMetricCard("Pending", "₹%,d".format(pendingAmt), RedPending, Modifier.weight(1f))
         }
 
@@ -346,7 +346,7 @@ fun AnalyticsScreen(
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Collection Channels", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                ChannelBar("UPI", upiPct, upiTotal, BlueBrand)
+                ChannelBar("UPI", upiPct, upiTotal, OrangeBrand)
                 ChannelBar("Cash", cashPct, cashTotal, GreenPaid)
             }
 
@@ -462,10 +462,10 @@ private fun AnalyticsTransactionRow(studentName: String, date: String, method: S
                 modifier = Modifier
                     .size(42.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(BlueBrand.copy(alpha = 0.10f)),
+                    .background(OrangeBrand.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.Receipt, null, tint = BlueBrand, modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Receipt, null, tint = OrangeBrand, modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {

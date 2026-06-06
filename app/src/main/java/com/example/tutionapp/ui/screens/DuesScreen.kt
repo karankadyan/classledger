@@ -38,7 +38,7 @@ data class StudentDue(
     val student: StudentDto,
     val month: String, // "YYYY-MM"
     val pendingAmount: Int,
-    val category: String, // "Overdue" | "Due This Week" | "Due This Month"
+    val category: String, // "Overdue" | "Due This Month"
     val daysOverdue: Int,
     val dueDate: Date
 )
@@ -124,28 +124,13 @@ private fun calculateStudentDues(
                 // Categorization
                 val category: String
                 var daysOver = 0
-                if (month < currentYM) {
+                if (dueDate.time < today.time) {
                     category = "Overdue"
                     val diff = today.time - dueDate.time
                     daysOver = (diff / (1000 * 60 * 60 * 24)).toInt().coerceAtLeast(0)
                 } else {
-                    // Current month due date
-                    val diffDays = ((dueDate.time - today.time) / (1000 * 60 * 60 * 24)).toInt()
-                    if (diffDays < 0) {
-                        // Past due in current month
-                        val absDiff = -diffDays
-                        if (absDiff <= 7) {
-                            category = "Due This Week"
-                        } else {
-                            category = "Overdue"
-                        }
-                        daysOver = absDiff
-                    } else if (diffDays <= 7) {
-                        // Future due within 7 days
-                        category = "Due This Week"
-                    } else {
-                        category = "Due This Month"
-                    }
+                    category = "Due This Month"
+                    daysOver = 0
                 }
 
                 duesList.add(
@@ -165,7 +150,6 @@ private fun calculateStudentDues(
     // Sort: Overdue first, then by days overdue descending
     return duesList.sortedWith(
         compareByDescending<StudentDue> { it.category == "Overdue" }
-            .thenByDescending { it.category == "Due This Week" }
             .thenByDescending { it.daysOverdue }
     )
 }
@@ -184,7 +168,7 @@ fun DuesScreen(
     val sharedPrefs = remember { context.getSharedPreferences("TutionAppPrefs", Context.MODE_PRIVATE) }
 
     var searchQuery by remember { mutableStateOf("") }
-    var selectedFilter by remember { mutableStateOf("All") } // "All", "Overdue", "Due This Week", "Due This Month"
+    var selectedFilter by remember { mutableStateOf("All") } // "All", "Overdue", "Due This Month"
 
     // Load WhatsApp template
     val whatsappTemplate = remember {
@@ -203,7 +187,6 @@ fun DuesScreen(
                     due.student.parentName.contains(searchQuery, ignoreCase = true)
             val matchesFilter = when (selectedFilter) {
                 "Overdue" -> due.category == "Overdue"
-                "Due This Week" -> due.category == "Due This Week"
                 "Due This Month" -> due.category == "Due This Month"
                 else -> true
             }
@@ -344,11 +327,10 @@ fun DuesScreen(
                     .padding(horizontal = 20.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                listOf("All", "Overdue", "Due This Week", "Due This Month").forEach { filter ->
+                listOf("All", "Overdue", "Due This Month").forEach { filter ->
                     val isSelected = selectedFilter == filter
                     val count = when (filter) {
                         "Overdue" -> dues.count { it.category == "Overdue" }
-                        "Due This Week" -> dues.count { it.category == "Due This Week" }
                         "Due This Month" -> dues.count { it.category == "Due This Month" }
                         else -> dues.size
                     }
@@ -356,7 +338,7 @@ fun DuesScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
-                            .background(if (isSelected) BlueBrand else Color.White)
+                            .background(if (isSelected) OrangeBrand else Color.White)
                             .clickable { selectedFilter = filter }
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
@@ -581,13 +563,11 @@ fun DueCard(
                     // Category badge
                     val badgeBg = when (due.category) {
                         "Overdue" -> Color(0xFFFEE2E2)
-                        "Due This Week" -> Color(0xFFFEF3C7)
-                        else -> Color(0xFFEFF6FF)
+                        else -> Color(0xFFFFF7ED)
                     }
                     val badgeColor = when (due.category) {
                         "Overdue" -> RedPending
-                        "Due This Week" -> Color(0xFFD97706)
-                        else -> BlueBrand
+                        else -> OrangeBrand
                     }
                     Box(
                         modifier = Modifier
@@ -650,9 +630,9 @@ fun DueCard(
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.height(36.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Check, contentDescription = "Mark Paid", tint = BlueBrand, modifier = Modifier.size(14.dp))
+                        Icon(imageVector = Icons.Default.Check, contentDescription = "Mark Paid", tint = OrangeBrand, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Mark Paid", color = BlueBrand, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Mark Paid", color = OrangeBrand, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

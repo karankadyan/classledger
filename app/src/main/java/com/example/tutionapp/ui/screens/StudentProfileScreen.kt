@@ -144,7 +144,7 @@ fun StudentProfileScreen(
 
             // Edit Profile Button
             IconButton(onClick = { onEditStudent(student) }) {
-                Icon(Icons.Default.Edit, "Edit Profile", tint = BlueBrand)
+                Icon(Icons.Default.Edit, "Edit Profile", tint = OrangeBrand)
             }
         }
 
@@ -169,10 +169,10 @@ fun StudentProfileScreen(
                     modifier = Modifier
                         .size(72.dp)
                         .clip(CircleShape)
-                        .background(BlueBrand.copy(alpha = 0.12f)),
+                        .background(OrangeBrand.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = initials, color = BlueBrand, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text(text = initials, color = OrangeBrand, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -265,7 +265,7 @@ fun StudentProfileScreen(
         ) {
             AnalyticsMetricCard("Total Paid", "₹%,d".format(totalPaid), GreenPaid, Modifier.weight(1f))
             AnalyticsMetricCard("Total Pending", "₹%,d".format(totalPending), RedPending, Modifier.weight(1f))
-            AnalyticsMetricCard("Collection Rate", "$collectionRate%", BlueBrand, Modifier.weight(1f))
+            AnalyticsMetricCard("Collection Rate", "$collectionRate%", OrangeBrand, Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(16.dp))

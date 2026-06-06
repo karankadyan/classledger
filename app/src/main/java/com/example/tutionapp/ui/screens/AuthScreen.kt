@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.clerk.api.Clerk
 import com.clerk.ui.auth.AuthView
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.BgApp
 import com.example.tutionapp.ui.theme.TextDark
 import com.example.tutionapp.ui.theme.TextGray
@@ -74,7 +74,7 @@ fun AuthScreen(
 
             Text(
                 text = "Can't connect to Clerk? Switch to Mock Login",
-                color = BlueBrand,
+                color = OrangeBrand,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
@@ -191,7 +191,7 @@ fun AuthScreen(
                                 Checkbox(
                                     checked = rememberMe,
                                     onCheckedChange = { rememberMe = it },
-                                    colors = CheckboxDefaults.colors(checkedColor = BlueBrand)
+                                    colors = CheckboxDefaults.colors(checkedColor = OrangeBrand)
                                 )
                                 Text(
                                     text = "Remember me",
@@ -203,7 +203,7 @@ fun AuthScreen(
                             Text(
                                 text = "Forgot password?",
                                 fontSize = 12.sp,
-                                color = BlueBrand,
+                                color = OrangeBrand,
                                 fontWeight = FontWeight.Medium,
                                 modifier = Modifier.clickable { /* Handle forgot password */ }
                             )
@@ -218,7 +218,7 @@ fun AuthScreen(
                                 .fillMaxWidth()
                                 .height(52.dp),
                             shape = RoundedCornerShape(26.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand)
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand)
                         ) {
                             Text(
                                 text = "Log in",
@@ -312,7 +312,7 @@ fun AuthScreen(
                             Checkbox(
                                 checked = agreePolicy,
                                 onCheckedChange = { agreePolicy = it },
-                                colors = CheckboxDefaults.colors(checkedColor = BlueBrand)
+                                colors = CheckboxDefaults.colors(checkedColor = OrangeBrand)
                             )
                             Text(
                                 text = "I agree with privacy and policy",
@@ -331,7 +331,7 @@ fun AuthScreen(
                                 .fillMaxWidth()
                                 .height(52.dp),
                             shape = RoundedCornerShape(26.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                             enabled = agreePolicy
                         ) {
                             Text(
@@ -408,7 +408,7 @@ fun AuthScreen(
                 Text(
                     text = if (isLoginScreen) "Sign Up" else "Log in",
                     fontSize = 14.sp,
-                    color = BlueBrand,
+                    color = OrangeBrand,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.clickable { isLoginScreen = !isLoginScreen }
                 )

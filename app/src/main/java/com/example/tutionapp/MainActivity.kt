@@ -4,6 +4,10 @@ import android.content.Context
 import java.io.File
 import android.net.Uri
 import android.os.Bundle
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Calendar
+import java.util.Locale
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,6 +21,14 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.with
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,7 +54,7 @@ import com.example.tutionapp.network.StudentDto
 import com.example.tutionapp.network.TeacherDto
 import com.example.tutionapp.ui.screens.*
 import com.example.tutionapp.ui.theme.BgApp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.PurpleBrand
 import com.example.tutionapp.ui.theme.TextDark
 import com.example.tutionapp.ui.theme.TextGray
@@ -447,7 +459,7 @@ class MainActivity : ComponentActivity() {
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(52.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                                    colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                                     shape = RoundedCornerShape(14.dp)
                                 ) {
                                     Icon(imageVector = Icons.Default.PersonAdd, contentDescription = "Add Student")
@@ -606,7 +618,7 @@ class MainActivity : ComponentActivity() {
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedTextColor = Color.Black,
                                         unfocusedTextColor = Color.Black,
-                                        focusedBorderColor = BlueBrand,
+                                        focusedBorderColor = OrangeBrand,
                                         unfocusedBorderColor = Color(0xFFCBD5E1)
                                     )
                                 )
@@ -619,7 +631,7 @@ class MainActivity : ComponentActivity() {
                                         sharedPrefs.edit().putString("center_name", trimmed).apply()
                                     }
                                     showEditCenterNameDialog = false
-                                }) { Text("Save", color = BlueBrand, fontWeight = FontWeight.Bold) }
+                                }) { Text("Save", color = OrangeBrand, fontWeight = FontWeight.Bold) }
                             },
                             dismissButton = {
                                 TextButton(onClick = { showEditCenterNameDialog = false }) {
@@ -675,7 +687,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun NavigationIconItem(
+fun RowScope.NavigationIconItem(
     icon: ImageVector,
     label: String,
     isSelected: Boolean,
@@ -685,40 +697,82 @@ fun NavigationIconItem(
 }
 
 @Composable
-fun NavItem(
+fun RowScope.NavItem(
     icon: ImageVector,
     label: String,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
+    // Smooth transitions for colors
+    val animatedIconColor by animateColorAsState(
+        targetValue = if (isSelected) OrangeBrand else TextGray,
+        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
+        label = "iconColor"
+    )
+    val animatedTextColor by animateColorAsState(
+        targetValue = if (isSelected) OrangeBrand else TextGray,
+        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
+        label = "textColor"
+    )
+    // Smoothly animate indicator pill scale/alpha
+    val indicatorScale by animateFloatAsState(
+        targetValue = if (isSelected) 1f else 0.7f,
+        animationSpec = spring(
+            dampingRatio = 0.65f, // beautiful spring bounce
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "indicatorScale"
+    )
+    val indicatorAlpha by animateFloatAsState(
+        targetValue = if (isSelected) 1f else 0f,
+        animationSpec = tween(durationMillis = 180),
+        label = "indicatorAlpha"
+    )
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .clickable { onClick() }
-            .padding(vertical = 4.dp, horizontal = 8.dp)
+            .weight(1f)
+            .fillMaxHeight()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = LocalIndication.current,
+                onClick = onClick
+            )
     ) {
         Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(CircleShape)
-                .background(if (isSelected) BlueBrand.copy(alpha = 0.15f) else Color.Transparent),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.height(32.dp)
         ) {
+            // Pill indicator background
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(52.dp)
+                    .graphicsLayer {
+                        scaleX = indicatorScale
+                        scaleY = indicatorScale
+                        alpha = indicatorAlpha
+                    }
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(OrangeBrand.copy(alpha = 0.15f))
+            )
+            
+            // Icon
             Icon(
                 imageVector = icon,
                 contentDescription = label,
-                tint = if (isSelected) BlueBrand else TextGray,
+                tint = animatedIconColor,
                 modifier = Modifier.size(22.dp)
             )
         }
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = label,
-            fontSize = 9.sp,
+            fontSize = 10.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = if (isSelected) BlueBrand else TextGray
+            color = animatedTextColor
         )
     }
 }
@@ -731,7 +785,8 @@ fun QuickPaymentSelectorSheet(
     onClose: () -> Unit
 ) {
     var selectedStudent by remember { mutableStateOf<StudentDto?>(null) }
-    var selectedMonth by remember { mutableStateOf("2026-05") }
+    val currentMonth = remember { SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(Date()) }
+    var selectedMonth by remember { mutableStateOf(currentMonth) }
 
     if (selectedStudent == null) {
         Column(
@@ -773,7 +828,7 @@ fun QuickPaymentSelectorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(text = student.name, fontWeight = FontWeight.Bold, color = TextDark)
-                            Text(text = "₹${student.fees}", color = BlueBrand, fontWeight = FontWeight.Bold)
+                            Text(text = "₹${student.fees}", color = OrangeBrand, fontWeight = FontWeight.Bold)
                         }
                     }
                 }

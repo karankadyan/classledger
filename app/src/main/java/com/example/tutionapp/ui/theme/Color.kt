@@ -16,7 +16,7 @@ val BgApp       = Color(0xFFF1F4FA)   // Soft lavender-gray page background
 val CardWhite   = Color(0xFFFFFFFF)   // Pure white cards
 
 // Brand
-val BlueBrand   = Color(0xFF4F94EF)   // Primary blue (nav active, buttons)
+val OrangeBrand = Color(0xFFF97316)   // Primary orange (nav active, buttons)
 val PinkAccent  = Color(0xFFF472B6)   // Pink accent (chart bars, highlights)
 val PurpleBrand = Color(0xFF7C3AED)   // FAB / CTAs
 

@@ -138,7 +138,7 @@ fun StudentsScreen(
                             text = "%d".format(activeStudents),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = BlueBrand
+                            color = OrangeBrand
                         )
                         Text(
                             text = "$totalStudents students total in database",
@@ -150,7 +150,7 @@ fun StudentsScreen(
                     // Add Student Button
                     Button(
                         onClick = onEnrollStudent,
-                        colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.height(44.dp)
                     ) {
@@ -195,7 +195,7 @@ fun StudentsScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
-                            .background(if (isSelected) BlueBrand else Color.White)
+                            .background(if (isSelected) OrangeBrand else Color.White)
                             .clickable { selectedFilter = filter }
                             .padding(horizontal = 14.dp, vertical = 6.dp)
                     ) {
@@ -282,12 +282,12 @@ fun StudentsItemCard(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(BlueBrand.copy(alpha = 0.12f)),
+                        .background(OrangeBrand.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = initials,
-                        color = BlueBrand,
+                        color = OrangeBrand,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -331,7 +331,7 @@ fun StudentsItemCard(
                     text = "₹${student.fees}/mo",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = BlueBrand
+                    color = OrangeBrand
                 )
                 Box(
                     modifier = Modifier
@@ -396,7 +396,7 @@ fun StudentsFamilyCard(
 
                 Column(horizontalAlignment = Alignment.End) {
                     val totalFees = siblings.sumOf { it.fees }
-                    Text(text = "₹$totalFees/mo", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = BlueBrand)
+                    Text(text = "₹$totalFees/mo", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = OrangeBrand)
                     Text(text = "Family Total", fontSize = 9.sp, color = TextGray)
                 }
             }

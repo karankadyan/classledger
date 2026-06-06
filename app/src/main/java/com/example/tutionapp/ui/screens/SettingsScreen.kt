@@ -34,7 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.BgApp
 import com.example.tutionapp.ui.theme.TextDark
 import com.example.tutionapp.ui.theme.TextGray
@@ -171,7 +171,7 @@ fun SettingsScreen(
                     Icon(
                         imageVector = Icons.Default.Save,
                         contentDescription = "Save",
-                        tint = BlueBrand,
+                        tint = OrangeBrand,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -221,7 +221,7 @@ fun SettingsScreen(
                                  colors = OutlinedTextFieldDefaults.colors(
                                      focusedTextColor = Color.Black,
                                      unfocusedTextColor = Color.Black,
-                                     focusedBorderColor = BlueBrand,
+                                     focusedBorderColor = OrangeBrand,
                                      unfocusedBorderColor = Color(0xFFCBD5E1)
                                  )
                              )
@@ -245,7 +245,7 @@ fun SettingsScreen(
                                  colors = OutlinedTextFieldDefaults.colors(
                                      focusedTextColor = Color.Black,
                                      unfocusedTextColor = Color.Black,
-                                     focusedBorderColor = BlueBrand,
+                                     focusedBorderColor = OrangeBrand,
                                      unfocusedBorderColor = Color(0xFFCBD5E1)
                                  )
                              )
@@ -283,7 +283,7 @@ fun SettingsScreen(
                              colors = OutlinedTextFieldDefaults.colors(
                                  focusedTextColor = Color.Black,
                                  unfocusedTextColor = Color.Black,
-                                 focusedBorderColor = BlueBrand,
+                                 focusedBorderColor = OrangeBrand,
                                  unfocusedBorderColor = Color(0xFFCBD5E1)
                              )
                          )
@@ -324,7 +324,7 @@ fun SettingsScreen(
                         Button(
                             onClick = onManageTeachers,
                             modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.People, contentDescription = "Teachers")
@@ -395,7 +395,7 @@ fun SettingsScreen(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Download, contentDescription = "Download")
@@ -416,7 +416,7 @@ fun SettingsScreen(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Download, contentDescription = "Download")
@@ -511,8 +511,8 @@ fun SettingsScreen(
                             onClick = { if (!isSyncing) onSyncNow() },
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (unsyncedCount > 0) Color(0xFF7C3AED) else BlueBrand,
-                                disabledContainerColor = BlueBrand.copy(alpha = 0.6f)
+                                containerColor = if (unsyncedCount > 0) Color(0xFF7C3AED) else OrangeBrand,
+                                disabledContainerColor = OrangeBrand.copy(alpha = 0.6f)
                             ),
                             enabled = !isSyncing,
                             shape = RoundedCornerShape(12.dp)

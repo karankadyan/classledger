@@ -103,7 +103,7 @@ fun TeachersScreen(
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = "Add",
-                        tint = BlueBrand,
+                        tint = OrangeBrand,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -120,8 +120,8 @@ fun TeachersScreen(
                     title = "Active Teachers",
                     value = "$totalActiveCount",
                     icon = Icons.Default.People,
-                    iconBg = BlueBrand.copy(alpha = 0.12f),
-                    iconColor = BlueBrand,
+                    iconBg = OrangeBrand.copy(alpha = 0.12f),
+                    iconColor = OrangeBrand,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -197,14 +197,14 @@ fun TeachersScreen(
                                     modifier = Modifier
                                         .size(46.dp)
                                         .clip(CircleShape)
-                                        .background(if (isActive) BlueBrand.copy(alpha = 0.12f) else Color(0xFFE2E8F0)),
+                                        .background(if (isActive) OrangeBrand.copy(alpha = 0.12f) else Color(0xFFE2E8F0)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
                                         text = teacher.name.take(2).uppercase(),
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isActive) BlueBrand else TextGray
+                                        color = if (isActive) OrangeBrand else TextGray
                                     )
                                 }
 
@@ -282,7 +282,7 @@ fun TeachersScreen(
                                         Icon(
                                             imageVector = Icons.Default.Edit,
                                             contentDescription = "Edit Profile",
-                                            tint = BlueBrand,
+                                            tint = OrangeBrand,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -433,7 +433,7 @@ fun TeacherForm(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.Black,
                     unfocusedTextColor = Color.Black,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -453,7 +453,7 @@ fun TeacherForm(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.Black,
                     unfocusedTextColor = Color.Black,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -472,7 +472,7 @@ fun TeacherForm(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.Black,
                     unfocusedTextColor = Color.Black,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -513,7 +513,7 @@ fun TeacherForm(
                 onSave(name.trim(), salInt, phone.trim(), if (isActive) "active" else "inactive")
             },
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
             shape = RoundedCornerShape(12.dp),
             enabled = name.trim().isNotEmpty() && salary.trim().isNotEmpty()
         ) {

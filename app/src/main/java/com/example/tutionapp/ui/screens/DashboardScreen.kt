@@ -183,8 +183,8 @@ fun DashboardScreen(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (logoType == "image" && bitmap != null) Color.Transparent else BlueBrand.copy(alpha = 0.15f))
-                        .border(1.5.dp, BlueBrand.copy(alpha = 0.3f), CircleShape)
+                        .background(if (logoType == "image" && bitmap != null) Color.Transparent else OrangeBrand.copy(alpha = 0.15f))
+                        .border(1.5.dp, OrangeBrand.copy(alpha = 0.3f), CircleShape)
                         .clickable { showLogoSheet = true },
                     contentAlignment = Alignment.Center
                 ) {
@@ -199,7 +199,7 @@ fun DashboardScreen(
                         Icon(
                             imageVector = getLogoIcon(logoIconName),
                             contentDescription = "Brand",
-                            tint = BlueBrand,
+                            tint = OrangeBrand,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -439,8 +439,8 @@ fun DashboardScreen(
                 badgeBg = Color(0xFFD1FAE5),
                 badgeTextCol = GreenPaid,
                 icon = Icons.Default.People,
-                iconTint = BlueBrand,
-                iconBg = BlueBrand.copy(alpha = 0.1f),
+                iconTint = OrangeBrand,
+                iconBg = OrangeBrand.copy(alpha = 0.1f),
                 updateText = "Update: $currentDateStr",
                 modifier = Modifier.weight(1f)
             )
@@ -474,7 +474,7 @@ fun DashboardScreen(
                 value = "₹%,d".format(expectedRevenue),
                 badgeText = "Expected",
                 badgeBg = Color(0xFFEFF6FF),
-                badgeTextCol = BlueBrand,
+                badgeTextCol = OrangeBrand,
                 icon = Icons.Default.AttachMoney,
                 iconTint = GreenPaid,
                 iconBg = GreenPaid.copy(alpha = 0.1f),
@@ -513,8 +513,8 @@ fun DashboardScreen(
                 badgeBg = Color(0xFFE0F2FE),
                 badgeTextCol = Color(0xFF0369A1),
                 icon = Icons.Default.AccountBalanceWallet,
-                iconTint = BlueBrand,
-                iconBg = BlueBrand.copy(alpha = 0.1f),
+                iconTint = OrangeBrand,
+                iconBg = OrangeBrand.copy(alpha = 0.1f),
                 updateText = "Cash & UPI collected",
                 modifier = Modifier.weight(1f)
             )
@@ -636,14 +636,14 @@ fun DashboardScreen(
                                         .weight(1f)
                                         .height(6.dp)
                                         .clip(RoundedCornerShape(3.dp)),
-                                    color = BlueBrand,
+                                    color = OrangeBrand,
                                     trackColor = BgApp
                                 )
                                 Text(
                                     text = "$pct%",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = BlueBrand
+                                    color = OrangeBrand
                                 )
                             }
                         }
@@ -664,7 +664,7 @@ fun DashboardScreen(
         ) {
             Text("Recent Payments", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
             TextButton(onClick = onNavigateFees) {
-                Text("See all", fontSize = 12.sp, color = BlueBrand, fontWeight = FontWeight.SemiBold)
+                Text("See all", fontSize = 12.sp, color = OrangeBrand, fontWeight = FontWeight.SemiBold)
             }
         }
 
@@ -708,14 +708,14 @@ fun DashboardScreen(
                                 modifier = Modifier
                                     .size(44.dp)
                                     .clip(CircleShape)
-                                    .background(BlueBrand.copy(alpha = 0.12f)),
+                                    .background(OrangeBrand.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = studentName.take(2).uppercase(),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = BlueBrand
+                                    color = OrangeBrand
                                 )
                             }
                             Spacer(Modifier.width(12.dp))
@@ -816,14 +816,14 @@ fun DashboardScreen(
                                             modifier = Modifier
                                                 .size(48.dp)
                                                 .clip(CircleShape)
-                                                .background(if (isSelected) BlueBrand.copy(alpha = 0.15f) else Color(0xFFF8FAFC))
-                                                .border(1.dp, if (isSelected) BlueBrand else Color(0xFFE2E8F0), CircleShape),
+                                                .background(if (isSelected) OrangeBrand.copy(alpha = 0.15f) else Color(0xFFF8FAFC))
+                                                .border(1.dp, if (isSelected) OrangeBrand else Color(0xFFE2E8F0), CircleShape),
                                             contentAlignment = Alignment.Center
                                           ) {
                                             Icon(
                                                 imageVector = iconVector,
                                                 contentDescription = name,
-                                                tint = if (isSelected) BlueBrand else TextGray,
+                                                tint = if (isSelected) OrangeBrand else TextGray,
                                                 modifier = Modifier.size(24.dp)
                                             )
                                         }
@@ -847,7 +847,7 @@ fun DashboardScreen(
                             imagePickerLauncher.launch("image/*")
                         },
                         modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Icon(imageVector = Icons.Default.Upload, contentDescription = "Upload")

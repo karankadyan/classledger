@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.BgApp
 import com.example.tutionapp.ui.theme.TextDark
 import com.example.tutionapp.ui.theme.TextGray
@@ -227,7 +227,7 @@ fun ProfileScreen(
                                     onCheckedChange = { isDirectChecked = it },
                                     colors = SwitchDefaults.colors(
                                         checkedThumbColor = Color.White,
-                                        checkedTrackColor = BlueBrand,
+                                        checkedTrackColor = OrangeBrand,
                                         uncheckedThumbColor = Color.LightGray,
                                         uncheckedTrackColor = Color(0xFFE2E8F0)
                                     )
@@ -272,7 +272,7 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
-                                .background(BlueBrand)
+                                .background(OrangeBrand)
                                 .clickable { /* Add new friend action */ },
                             contentAlignment = Alignment.Center
                         ) {
@@ -358,7 +358,7 @@ fun ProfileScreen(
                                         modifier = Modifier
                                             .size(8.dp)
                                             .clip(CircleShape)
-                                            .background(BlueBrand)
+                                            .background(OrangeBrand)
                                     )
                                 }
                             }
@@ -403,7 +403,7 @@ fun ProfileScreen(
                         .shadow(4.dp, RoundedCornerShape(24.dp))
                         .clip(RoundedCornerShape(24.dp))
                         .clickable { /* Upgrade action */ },
-                    colors = CardDefaults.cardColors(containerColor = BlueBrand),
+                    colors = CardDefaults.cardColors(containerColor = OrangeBrand),
                     shape = RoundedCornerShape(24.dp)
                 ) {
                     Row(
@@ -520,7 +520,7 @@ fun NavigationIcon(
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(if (isSelected) BlueBrand else Color.Transparent)
+            .background(if (isSelected) OrangeBrand else Color.Transparent)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {

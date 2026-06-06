@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.example.tutionapp.network.PaymentDto
 import com.example.tutionapp.network.StudentDto
 import com.example.tutionapp.ui.theme.BgApp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.GreenPaid
 import com.example.tutionapp.ui.theme.RedPending
 import com.example.tutionapp.ui.theme.TextDark
@@ -152,7 +152,7 @@ fun FeeTrackingScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
-                            .background(if (isSelected) BlueBrand else Color.White)
+                            .background(if (isSelected) OrangeBrand else Color.White)
                             .clickable { activeMonthFilter = m }
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
@@ -341,7 +341,7 @@ fun RecordPaymentForm(
     val remainingDues = maxOf(0, student.fees - alreadyPaidAmount)
     
     var amount by remember { mutableStateOf(remainingDues.toString()) }
-    var paymentMethod by remember { mutableStateOf("UPI") } // "UPI" | "Cash"
+    val paymentMethodState = remember { mutableStateOf("UPI") } // "UPI" | "Cash"
 
     var remarks by remember { mutableStateOf("") }
     var date by remember {
@@ -404,7 +404,7 @@ fun RecordPaymentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -420,13 +420,13 @@ fun RecordPaymentForm(
             ) {
                 listOf("UPI", "Cash").forEach { method ->
 
-                    val isSelected = paymentMethod == method
+                    val isSelected = paymentMethodState.value == method
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (isSelected) BlueBrand else Color(0xFFF1F5F9))
-                            .clickable { paymentMethod = method }
+                            .background(if (isSelected) OrangeBrand else Color(0xFFF1F5F9))
+                            .clickable { paymentMethodState.value = method }
                             .padding(vertical = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -457,7 +457,7 @@ fun RecordPaymentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -478,7 +478,7 @@ fun RecordPaymentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -500,7 +500,7 @@ fun RecordPaymentForm(
                     amount = parsedAmount,
                     month = month,
                     paymentDate = date,
-                    paymentMethod = paymentMethod,
+                    paymentMethod = paymentMethodState.value,
                     remarks = if (remarks.isEmpty()) null else remarks
                 )
                 onRecord(newPayment)
@@ -508,7 +508,7 @@ fun RecordPaymentForm(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
             shape = RoundedCornerShape(26.dp)
         ) {
             Text(text = "Record Payment", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)

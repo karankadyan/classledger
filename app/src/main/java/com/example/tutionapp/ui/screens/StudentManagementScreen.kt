@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.tutionapp.network.StudentDto
 import com.example.tutionapp.ui.theme.BgApp
-import com.example.tutionapp.ui.theme.BlueBrand
+import com.example.tutionapp.ui.theme.OrangeBrand
 import com.example.tutionapp.ui.theme.GreenPaid
 import com.example.tutionapp.ui.theme.RedPending
 import com.example.tutionapp.ui.theme.TextDark
@@ -125,7 +125,7 @@ fun StudentManagementScreen(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(BlueBrand)
+                        .background(OrangeBrand)
                         .clickable { showEnrollSheet = true },
                     contentAlignment = Alignment.Center
                 ) {
@@ -291,7 +291,7 @@ fun FilterChip(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(if (isSelected) BlueBrand else Color.White)
+            .background(if (isSelected) OrangeBrand else Color.White)
             .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
@@ -341,7 +341,7 @@ fun StudentCard(
                     ) {
                         Text(
                             text = initials,
-                            color = BlueBrand,
+                            color = OrangeBrand,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -385,7 +385,7 @@ fun StudentCard(
                         text = "₹${student.fees}/mo",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = BlueBrand
+                        color = OrangeBrand
                     )
                     Box(
                         modifier = Modifier
@@ -450,9 +450,9 @@ fun StudentCard(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.height(36.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = BlueBrand, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = OrangeBrand, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = "Edit Profile", color = BlueBrand, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(text = "Edit Profile", color = OrangeBrand, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -545,9 +545,9 @@ fun EnrollStudentForm(
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF1F5F9)),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Icon(imageVector = Icons.Default.Contacts, contentDescription = "Import", tint = BlueBrand)
+            Icon(imageVector = Icons.Default.Contacts, contentDescription = "Import", tint = OrangeBrand)
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Import from Device Contacts", color = BlueBrand, fontWeight = FontWeight.Bold)
+            Text(text = "Import from Device Contacts", color = OrangeBrand, fontWeight = FontWeight.Bold)
         }
 
         Divider(color = Color(0xFFF1F5F9))
@@ -567,7 +567,7 @@ fun EnrollStudentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -589,7 +589,7 @@ fun EnrollStudentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -610,7 +610,7 @@ fun EnrollStudentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -632,7 +632,7 @@ fun EnrollStudentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -654,7 +654,7 @@ fun EnrollStudentForm(
                     unfocusedTextColor = TextDark,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = BlueBrand,
+                    focusedBorderColor = OrangeBrand,
                     unfocusedBorderColor = Color(0xFFCBD5E1)
                 )
             )
@@ -680,7 +680,7 @@ fun EnrollStudentForm(
                         unfocusedTextColor = TextDark,
                         focusedContainerColor = Color.White,
                         unfocusedContainerColor = Color.White,
-                        focusedBorderColor = BlueBrand,
+                        focusedBorderColor = OrangeBrand,
                         unfocusedBorderColor = Color(0xFFCBD5E1)
                     )
                 )
@@ -700,7 +700,7 @@ fun EnrollStudentForm(
                         unfocusedTextColor = TextDark,
                         focusedContainerColor = Color.White,
                         unfocusedContainerColor = Color.White,
-                        focusedBorderColor = BlueBrand,
+                        focusedBorderColor = OrangeBrand,
                         unfocusedBorderColor = Color(0xFFCBD5E1)
                     )
                 )
@@ -720,7 +720,7 @@ fun EnrollStudentForm(
                         RadioButton(
                             selected = status == "active",
                             onClick = { status = "active" },
-                            colors = RadioButtonDefaults.colors(selectedColor = BlueBrand)
+                            colors = RadioButtonDefaults.colors(selectedColor = OrangeBrand)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(text = "Active", fontSize = 14.sp, color = TextDark)
@@ -732,7 +732,7 @@ fun EnrollStudentForm(
                         RadioButton(
                             selected = status == "inactive",
                             onClick = { status = "inactive" },
-                            colors = RadioButtonDefaults.colors(selectedColor = BlueBrand)
+                            colors = RadioButtonDefaults.colors(selectedColor = OrangeBrand)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(text = "Inactive", fontSize = 14.sp, color = TextDark)
@@ -777,7 +777,7 @@ fun EnrollStudentForm(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = BlueBrand),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
             shape = RoundedCornerShape(26.dp)
         ) {
             Text(
@@ -877,7 +877,7 @@ fun FamilyGroupCard(
                             .background(Color(0xFFE0F2FE)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(imageVector = Icons.Default.People, contentDescription = "Family", tint = BlueBrand, modifier = Modifier.size(20.dp))
+                        Icon(imageVector = Icons.Default.People, contentDescription = "Family", tint = OrangeBrand, modifier = Modifier.size(20.dp))
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
@@ -888,7 +888,7 @@ fun FamilyGroupCard(
                 
                 Column(horizontalAlignment = Alignment.End) {
                     val totalFees = siblings.sumOf { it.fees }
-                    Text(text = "₹$totalFees/mo", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = BlueBrand)
+                    Text(text = "₹$totalFees/mo", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = OrangeBrand)
                     Text(text = "Total Family Fees", fontSize = 9.sp, color = TextGray)
                 }
             }
@@ -981,9 +981,9 @@ fun FamilyGroupCard(
                                     shape = RoundedCornerShape(10.dp),
                                     modifier = Modifier.height(32.dp)
                                 ) {
-                                    Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = BlueBrand, modifier = Modifier.size(14.dp))
+                                    Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = OrangeBrand, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(text = "Edit", color = BlueBrand, fontSize = 11.sp)
+                                    Text(text = "Edit", color = OrangeBrand, fontSize = 11.sp)
                                 }
                             }
                         }
