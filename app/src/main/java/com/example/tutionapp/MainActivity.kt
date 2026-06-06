@@ -301,7 +301,7 @@ class MainActivity : ComponentActivity() {
                                     Box(
                                         modifier = Modifier
                                             .align(Alignment.BottomEnd)
-                                            .padding(bottom = 104.dp, end = 20.dp)
+                                            .padding(bottom = 120.dp, end = 25.dp)
                                             .size(56.dp)
                                             .shadow(6.dp, CircleShape)
                                             .clip(CircleShape)
