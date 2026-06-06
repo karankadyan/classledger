@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -340,11 +342,11 @@ fun RecordPaymentForm(
     val context = LocalContext.current
     val remainingDues = maxOf(0, student.fees - alreadyPaidAmount)
     
-    var amount by remember { mutableStateOf(remainingDues.toString()) }
-    val paymentMethodState = remember { mutableStateOf("UPI") } // "UPI" | "Cash"
+    var amount by rememberSaveable(student.id, month) { mutableStateOf(remainingDues.toString()) }
+    var paymentMethod by rememberSaveable(student.id, month) { mutableStateOf("UPI") }
 
-    var remarks by remember { mutableStateOf("") }
-    var date by remember {
+    var remarks by rememberSaveable(student.id, month) { mutableStateOf("") }
+    var date by rememberSaveable(student.id, month) {
         mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()))
     }
 
@@ -419,23 +421,35 @@ fun RecordPaymentForm(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 listOf("UPI", "Cash").forEach { method ->
-
-                    val isSelected = paymentMethodState.value == method
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isSelected) OrangeBrand else Color(0xFFF1F5F9))
-                            .clickable { paymentMethodState.value = method }
-                            .padding(vertical = 12.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = method,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isSelected) Color.White else TextDark
-                        )
+                    val isSelected = paymentMethod == method
+                    if (isSelected) {
+                        Button(
+                            onClick = { paymentMethod = method },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = OrangeBrand,
+                                contentColor = Color.White
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(text = method, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = { paymentMethod = method },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = TextDark
+                            ),
+                            border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(text = method, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        }
                     }
                 }
             }
@@ -500,7 +514,7 @@ fun RecordPaymentForm(
                     amount = parsedAmount,
                     month = month,
                     paymentDate = date,
-                    paymentMethod = paymentMethodState.value,
+                    paymentMethod = paymentMethod,
                     remarks = if (remarks.isEmpty()) null else remarks
                 )
                 onRecord(newPayment)

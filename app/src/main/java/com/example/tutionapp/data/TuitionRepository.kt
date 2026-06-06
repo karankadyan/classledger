@@ -119,7 +119,7 @@ class TuitionRepository(private val context: Context) {
 
     suspend fun getStudents(): List<StudentDto> = withContext(Dispatchers.IO) {
         if (useMockOnly) {
-            return@withContext mockStudents
+            return@withContext mockStudents.toList()
         }
         try {
             val response = NetworkClient.apiService.getStudents()
@@ -140,13 +140,13 @@ class TuitionRepository(private val context: Context) {
                 mockStudents.clear()
                 mockStudents.addAll(merged)
                 saveStudentsToCache(mockStudents)
-                return@withContext mockStudents
+                return@withContext mockStudents.toList()
             }
         } catch (e: Exception) {
             Log.e("TuitionRepository", "getStudents server failed, using local cache: ${e.message}")
         }
         // Fallback to local cache loaded on init
-        return@withContext mockStudents
+        return@withContext mockStudents.toList()
     }
 
     suspend fun addStudent(student: StudentDto): StudentDto = withContext(Dispatchers.IO) {
@@ -231,7 +231,7 @@ class TuitionRepository(private val context: Context) {
 
     suspend fun getPayments(): List<PaymentDto> = withContext(Dispatchers.IO) {
         if (useMockOnly) {
-            return@withContext mockPayments
+            return@withContext mockPayments.toList()
         }
         try {
             val response = NetworkClient.apiService.getPayments()
@@ -251,12 +251,12 @@ class TuitionRepository(private val context: Context) {
                 mockPayments.clear()
                 mockPayments.addAll(merged)
                 savePaymentsToCache(mockPayments)
-                return@withContext mockPayments
+                return@withContext mockPayments.toList()
             }
         } catch (e: Exception) {
             Log.e("TuitionRepository", "getPayments server failed, using local cache: ${e.message}")
         }
-        return@withContext mockPayments
+        return@withContext mockPayments.toList()
     }
 
     suspend fun addPayment(payment: PaymentDto): PaymentDto = withContext(Dispatchers.IO) {
@@ -296,7 +296,7 @@ class TuitionRepository(private val context: Context) {
 
     suspend fun getTeachers(): List<TeacherDto> = withContext(Dispatchers.IO) {
         if (useMockOnly) {
-            return@withContext mockTeachers
+            return@withContext mockTeachers.toList()
         }
         try {
             val response = NetworkClient.apiService.getTeachers()
@@ -316,12 +316,12 @@ class TuitionRepository(private val context: Context) {
                 mockTeachers.clear()
                 mockTeachers.addAll(merged)
                 saveTeachersToCache(mockTeachers)
-                return@withContext mockTeachers
+                return@withContext mockTeachers.toList()
             }
         } catch (e: Exception) {
             Log.e("TuitionRepository", "getTeachers server failed, using local cache: ${e.message}")
         }
-        return@withContext mockTeachers
+        return@withContext mockTeachers.toList()
     }
 
     suspend fun addTeacher(teacher: TeacherDto): TeacherDto = withContext(Dispatchers.IO) {

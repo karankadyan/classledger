@@ -66,9 +66,10 @@ fun AnalyticsScreen(
     payments: List<PaymentDto>,
     students: List<StudentDto> = emptyList(),
     teachers: List<TeacherDto>,
+    selectedMonth: String,
+    onMonthChange: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    var selectedMonth by remember { mutableStateOf(analyticsCurrentYM()) }
 
     // Last 6 months data for bar chart
     val last6 = remember(payments, selectedMonth) {
@@ -137,7 +138,7 @@ fun AnalyticsScreen(
 
             // Month navigation
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { selectedMonth = analyticsShift(selectedMonth, -1) }, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = { onMonthChange(analyticsShift(selectedMonth, -1)) }, modifier = Modifier.size(36.dp)) {
                     Icon(Icons.Default.ChevronLeft, null, tint = TextGray, modifier = Modifier.size(18.dp))
                 }
                 Box(
@@ -148,7 +149,7 @@ fun AnalyticsScreen(
                 ) {
                     Text(analyticsFormatYM(selectedMonth), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
                 }
-                IconButton(onClick = { selectedMonth = analyticsShift(selectedMonth, 1) }, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = { onMonthChange(analyticsShift(selectedMonth, 1)) }, modifier = Modifier.size(36.dp)) {
                     Icon(Icons.Default.ChevronRight, null, tint = TextGray, modifier = Modifier.size(18.dp))
                 }
             }
@@ -200,7 +201,7 @@ fun AnalyticsScreen(
                             verticalArrangement = Arrangement.Bottom,
                             modifier = Modifier
                                 .weight(1f)
-                                .clickable { selectedMonth = ym }
+                                .clickable { onMonthChange(ym) }
                         ) {
                             // Amount callout bubble for selected
                             if (isSelected && income > 0) {
@@ -473,7 +474,7 @@ private fun AnalyticsTransactionRow(studentName: String, date: String, method: S
                 Text(date, fontSize = 11.sp, color = TextGray)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("- ₹%,d".format(amount), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                Text("+ ₹%,d".format(amount), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = GreenPaid)
                 Text(method, fontSize = 10.sp, color = TextGray)
             }
         }

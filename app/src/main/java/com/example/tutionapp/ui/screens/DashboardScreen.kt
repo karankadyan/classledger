@@ -88,6 +88,8 @@ fun DashboardScreen(
     students: List<StudentDto>,
     payments: List<PaymentDto>,
     teachers: List<TeacherDto>,
+    selectedMonth: String,
+    onMonthChange: (String) -> Unit,
     centerName: String,
     logoType: String,
     logoIconName: String,
@@ -100,7 +102,6 @@ fun DashboardScreen(
     onNavigateSettings: () -> Unit = {},
     onEditCenterName: () -> Unit = {}
 ) {
-    var selectedMonth by remember { mutableStateOf(currentYearMonth()) }
     var showLogoSheet by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
@@ -395,7 +396,7 @@ fun DashboardScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(
-                onClick = { selectedMonth = shiftMonth(selectedMonth, -1) },
+                onClick = { onMonthChange(shiftMonth(selectedMonth, -1)) },
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(Icons.Default.ChevronLeft, null, tint = TextGray, modifier = Modifier.size(20.dp))
@@ -405,6 +406,7 @@ fun DashboardScreen(
                     .clip(RoundedCornerShape(20.dp))
                     .background(Color.White)
                     .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(20.dp))
+                    .clickable { onNavigateAnalytics() }
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             ) {
                 Text(
@@ -415,7 +417,7 @@ fun DashboardScreen(
                 )
             }
             IconButton(
-                onClick = { selectedMonth = shiftMonth(selectedMonth, 1) },
+                onClick = { onMonthChange(shiftMonth(selectedMonth, 1)) },
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(Icons.Default.ChevronRight, null, tint = TextGray, modifier = Modifier.size(20.dp))

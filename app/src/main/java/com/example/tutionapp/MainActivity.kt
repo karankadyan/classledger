@@ -92,6 +92,10 @@ class MainActivity : ComponentActivity() {
                 var currentScreen by remember { mutableStateOf("main") }
                 var activeTab by remember { mutableStateOf("dashboard") }
 
+                var selectedMonth by remember {
+                    mutableStateOf(SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(Date()))
+                }
+
                 // Selected states for profile, dues payments, and receipts
                 var selectedStudentForProfile by remember { mutableStateOf<StudentDto?>(null) }
                 var selectedStudentForPayment by remember { mutableStateOf<StudentDto?>(null) }
@@ -163,6 +167,8 @@ class MainActivity : ComponentActivity() {
                                                     students = studentsState,
                                                     payments = paymentsState,
                                                     teachers = teachersState,
+                                                    selectedMonth = selectedMonth,
+                                                    onMonthChange = { selectedMonth = it },
                                                     centerName = centerName.value,
                                                     logoType = logoType,
                                                     logoIconName = logoIconName,
@@ -250,30 +256,32 @@ class MainActivity : ComponentActivity() {
                                                     payments = paymentsState,
                                                     students = studentsState,
                                                     teachers = teachersState,
+                                                    selectedMonth = selectedMonth,
+                                                    onMonthChange = { selectedMonth = it },
                                                     onNavigateBack = { activeTab = "dashboard" }
                                                 )
                                             }
                                         }
                                     }
 
-                                    // --- 5-TAB FLOATING NAVIGATION BAR WITH TEXT LABELS (Symmetric) ---
+                                    // --- FLOATING ICON-ONLY BOTTOM PILL NAVIGATION BAR (iOS Capsule style) ---
                                     Box(
                                         modifier = Modifier
                                             .align(Alignment.BottomCenter)
-                                            .padding(horizontal = 14.dp)
+                                            .padding(horizontal = 24.dp)
                                             .padding(bottom = 16.dp)
                                             .navigationBarsPadding()
-                                            .widthIn(max = 600.dp)
+                                            .widthIn(max = 500.dp)
                                             .fillMaxWidth()
                                     ) {
                                         Card(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .height(72.dp)
-                                                .shadow(12.dp, RoundedCornerShape(20.dp))
-                                                .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(20.dp)),
+                                                .height(64.dp)
+                                                .shadow(12.dp, RoundedCornerShape(32.dp))
+                                                .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(32.dp)),
                                             colors = CardDefaults.cardColors(containerColor = Color.White),
-                                            shape = RoundedCornerShape(20.dp)
+                                            shape = RoundedCornerShape(32.dp)
                                         ) {
                                             Row(
                                                 modifier = Modifier.fillMaxSize(),
@@ -709,11 +717,6 @@ fun RowScope.NavItem(
         animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
         label = "iconColor"
     )
-    val animatedTextColor by animateColorAsState(
-        targetValue = if (isSelected) OrangeBrand else TextGray,
-        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
-        label = "textColor"
-    )
     // Smoothly animate indicator pill scale/alpha
     val indicatorScale by animateFloatAsState(
         targetValue = if (isSelected) 1f else 0.7f,
@@ -737,25 +740,25 @@ fun RowScope.NavItem(
             .fillMaxHeight()
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = LocalIndication.current,
+                indication = null, // Premium iOS style: no rectangular grey focus boxes
                 onClick = onClick
             )
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.height(32.dp)
+            modifier = Modifier.height(36.dp)
         ) {
             // Pill indicator background
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .width(52.dp)
+                    .width(56.dp)
                     .graphicsLayer {
                         scaleX = indicatorScale
                         scaleY = indicatorScale
                         alpha = indicatorAlpha
                     }
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(OrangeBrand.copy(alpha = 0.15f))
             )
             
@@ -764,16 +767,9 @@ fun RowScope.NavItem(
                 imageVector = icon,
                 contentDescription = label,
                 tint = animatedIconColor,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = label,
-            fontSize = 10.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = animatedTextColor
-        )
     }
 }
 

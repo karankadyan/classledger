@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.core.*
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.*
@@ -188,9 +190,9 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(4.dp, RoundedCornerShape(24.dp)),
+                        .shadow(2.dp, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -257,9 +259,9 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(4.dp, RoundedCornerShape(24.dp)),
+                        .shadow(2.dp, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -300,9 +302,9 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(4.dp, RoundedCornerShape(24.dp)),
+                        .shadow(2.dp, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -321,15 +323,59 @@ fun SettingsScreen(
                             color = TextGray
                         )
 
-                        Button(
-                            onClick = onManageTeachers,
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
-                            shape = RoundedCornerShape(12.dp)
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        // Settings List-Item Navigation Row
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(Color(0xFFF8FAFC))
+                                .border(1.dp, Color(0xFFE1E8F0), RoundedCornerShape(12.dp))
+                                .clickable { onManageTeachers() }
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(imageVector = Icons.Default.People, contentDescription = "Teachers")
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = "Manage Hired Teachers", fontWeight = FontWeight.Bold)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(OrangeBrand.copy(alpha = 0.1f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.People,
+                                        contentDescription = "Teachers",
+                                        tint = OrangeBrand,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(14.dp))
+                                Column {
+                                    Text(
+                                        text = "Manage Hired Teachers",
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextDark
+                                    )
+                                    Text(
+                                        text = "Set salaries & view active list",
+                                        fontSize = 11.sp,
+                                        color = TextGray
+                                    )
+                                }
+                            }
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = "Go",
+                                tint = TextGray,
+                                modifier = Modifier.size(20.dp)
+                            )
                         }
                     }
                 }
@@ -338,9 +384,9 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(4.dp, RoundedCornerShape(24.dp)),
+                        .shadow(2.dp, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -364,8 +410,10 @@ fun SettingsScreen(
                             onClick = {
                                 csvImportLauncher.launch(arrayOf("text/comma-separated-values", "text/csv", "application/octet-stream", "*/*"))
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Upload, contentDescription = "Upload")
@@ -383,7 +431,7 @@ fun SettingsScreen(
                         )
 
                         // Export Students Button
-                        Button(
+                        OutlinedButton(
                             onClick = {
                                 val csv = onGetStudentsCsv()
                                 if (csv.isNotEmpty() && csv != "No data") {
@@ -394,8 +442,11 @@ fun SettingsScreen(
                                     Toast.makeText(context, "No student records to export.", Toast.LENGTH_SHORT).show()
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = OrangeBrand),
+                            border = BorderStroke(1.dp, OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Download, contentDescription = "Download")
@@ -404,7 +455,7 @@ fun SettingsScreen(
                         }
 
                         // Export Payments Button
-                        Button(
+                        OutlinedButton(
                             onClick = {
                                 val csv = onGetPaymentsCsv()
                                 if (csv.isNotEmpty() && csv != "No data") {
@@ -415,8 +466,11 @@ fun SettingsScreen(
                                     Toast.makeText(context, "No payment records to export.", Toast.LENGTH_SHORT).show()
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = OrangeBrand),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = OrangeBrand),
+                            border = BorderStroke(1.dp, OrangeBrand),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Download, contentDescription = "Download")
@@ -430,9 +484,9 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(4.dp, RoundedCornerShape(24.dp)),
+                        .shadow(2.dp, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -507,26 +561,55 @@ fun SettingsScreen(
                             label = "SyncRotationAngle"
                         )
 
-                        Button(
-                            onClick = { if (!isSyncing) onSyncNow() },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (unsyncedCount > 0) Color(0xFF7C3AED) else OrangeBrand,
-                                disabledContainerColor = OrangeBrand.copy(alpha = 0.6f)
-                            ),
-                            enabled = !isSyncing,
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Refresh,
-                                contentDescription = "Sync Now",
-                                modifier = Modifier.graphicsLayer(rotationZ = if (isSyncing) angle else 0f)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = if (isSyncing) "Syncing with Cloud..." else "Sync Now",
-                                fontWeight = FontWeight.Bold
-                            )
+                        if (unsyncedCount > 0) {
+                            Button(
+                                onClick = { if (!isSyncing) onSyncNow() },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = OrangeBrand,
+                                    disabledContainerColor = OrangeBrand.copy(alpha = 0.6f)
+                                ),
+                                enabled = !isSyncing,
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Refresh,
+                                    contentDescription = "Sync Now",
+                                    modifier = Modifier.graphicsLayer(rotationZ = if (isSyncing) angle else 0f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isSyncing) "Syncing with Cloud..." else "Sync Now ($unsyncedCount Changes)",
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        } else {
+                            OutlinedButton(
+                                onClick = { if (!isSyncing) onSyncNow() },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = OrangeBrand,
+                                    disabledContentColor = OrangeBrand.copy(alpha = 0.6f)
+                                ),
+                                border = BorderStroke(1.dp, OrangeBrand),
+                                enabled = !isSyncing,
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Refresh,
+                                    contentDescription = "Sync Now",
+                                    modifier = Modifier.graphicsLayer(rotationZ = if (isSyncing) angle else 0f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isSyncing) "Syncing with Cloud..." else "Synced (Check Updates)",
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
