@@ -16,6 +16,8 @@ object Students : Table("students") {
     val fees = integer("fees")
     val joiningDate = varchar("joining_date", 10) // Format: YYYY-MM-DD
     val status = varchar("status", 10).default("active") // "active" | "inactive"
+    val classLevel = integer("class_level").default(10)
+    val familyGroup = varchar("family_group", 100).nullable()
 
     override val primaryKey = PrimaryKey(id)
 }
@@ -32,6 +34,16 @@ object FeePayments : Table("fee_payments") {
     override val primaryKey = PrimaryKey(id)
 }
 
+object Teachers : Table("teachers") {
+    val id = integer("id").autoIncrement()
+    val name = text("name")
+    val salary = integer("salary")
+    val phone = varchar("phone", 20)
+    val status = varchar("status", 10).default("active") // "active" | "inactive"
+
+    override val primaryKey = PrimaryKey(id)
+}
+
 object DbSettings {
     fun init(databaseUrl: String) {
         val hikariConfig = parseNeonDatabaseUrl(databaseUrl)
@@ -40,11 +52,19 @@ object DbSettings {
 
         transaction {
             // Automatically create tables if they don't exist
-            SchemaUtils.create(Students, FeePayments)
+            SchemaUtils.create(Students, FeePayments, Teachers)
+
+            
+            // Run migration SQL statements to add new columns to an existing database if not present
+            exec("ALTER TABLE students ADD COLUMN IF NOT EXISTS class_level INTEGER DEFAULT 10;")
+            exec("ALTER TABLE students ALTER COLUMN class_level TYPE INTEGER USING (coalesce(nullif(regexp_replace(class_level::text, '[^0-9]', '', 'g'), ''), '10')::integer);")
+            exec("ALTER TABLE students ALTER COLUMN class_level SET DEFAULT 10;")
+            exec("ALTER TABLE students ADD COLUMN IF NOT EXISTS family_group VARCHAR(100);")
         }
     }
 
-    private fun parseNeonDatabaseUrl(url: String): HikariConfig {
+    private fun parseNeonDatabaseUrl(rawUrl: String): HikariConfig {
+        val url = rawUrl.trim().removeSurrounding("'").removeSurrounding("\"")
         val config = HikariConfig()
         config.driverClassName = "org.postgresql.Driver"
         
