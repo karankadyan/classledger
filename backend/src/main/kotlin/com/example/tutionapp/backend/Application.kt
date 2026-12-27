@@ -23,8 +23,6 @@ import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.update
-import java.net.URL
-import java.util.concurrent.TimeUnit
 
 @Serializable
 data class StudentDto(
@@ -54,7 +52,6 @@ data class PaymentDto(
 
 @Serializable
 data class TeacherDto(
-
     val id: Int? = null,
     val name: String,
     val salary: Int,
@@ -62,8 +59,6 @@ data class TeacherDto(
     val status: String = "active", // "active" | "inactive"
     val isSynced: Boolean = true
 )
-
-
 
 object Env {
     private val dotenvCurrent: Dotenv? = try {

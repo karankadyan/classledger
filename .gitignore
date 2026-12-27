@@ -1,15 +1,30 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Gradle & build outputs
+.gradle/
+build/
+**/build/
+**/bin/
+.kotlin/
+
+# Local configuration & secrets
 local.properties
+.env
+.env.*
+!.env.example
+
+# IDE files
+*.iml
+.idea/
+
+# OS files
+.DS_Store
+
+# Android / NDK
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks

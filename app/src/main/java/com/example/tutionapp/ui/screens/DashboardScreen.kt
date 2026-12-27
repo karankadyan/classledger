@@ -36,8 +36,6 @@ import java.text.SimpleDateFormat
 import java.util.*
 import android.graphics.BitmapFactory
 import androidx.compose.ui.platform.LocalContext
-import android.graphics.ImageDecoder
-import android.os.Build
 import android.net.Uri
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.Image
@@ -48,11 +46,6 @@ import androidx.compose.foundation.BorderStroke
 import java.io.File
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
-
-private fun currentYearMonth(): String {
-    val cal = Calendar.getInstance()
-    return "%d-%02d".format(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1)
-}
 
 private fun formatYM(ym: String): String = try {
     SimpleDateFormat("MMM yyyy", Locale.getDefault())
